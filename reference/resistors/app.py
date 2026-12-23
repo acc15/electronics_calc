@@ -1,8 +1,7 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
-from resistors.resistors import parse_workbook, find_dividers
-
+from resistors.resistors import find_dividers, parse_workbook
 from util.st_pint import ureg
 
 if "catalog" not in st.session_state:
@@ -12,14 +11,14 @@ else:
     catalog = st.session_state["catalog"]
 
 if "types" not in st.session_state:
-    types = list(set([ r.type for r in catalog ]))
+    types = list({ r.type for r in catalog })
     types.sort()
     st.session_state["types"] = types
 else:
     types = st.session_state["types"]
 
 if "powers" not in st.session_state:
-    powers = list(set([ r.power for r in catalog ]))
+    powers = list({ r.power for r in catalog })
     powers.sort()
     st.session_state["powers"] = powers
 else:
@@ -52,7 +51,7 @@ found_dividers = find_dividers(
     filter(lambda r: r.type in search_types and r.power in search_powers, catalog),
     v_ref, search_factor, max_error)
 
-data = pd.DataFrame(map(lambda d: {
+data = pd.DataFrame({
     "Error": ureg.Quantity(d.error).to("%"),
     "Factor": ureg.Quantity(d.factor).to("%"),
     "Rtev": d.r_tev * ureg.ohms,
@@ -67,7 +66,7 @@ data = pd.DataFrame(map(lambda d: {
     "R2": d.r2.resistance * ureg.ohms,
     "R2 Type": d.r2.type,
     "R2 Power": d.r2.power * ureg.watts,
-}, found_dividers))
+} for d in found_dividers)
 
 st.dataframe(data, height="stretch")
 

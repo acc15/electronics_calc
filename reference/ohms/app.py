@@ -1,15 +1,15 @@
-import streamlit as st
 import math
-from typing import ClassVar
+
+import streamlit as st
 
 st.title("Ohms law")
 
 def enforce_law():
     
     state = st.session_state
-    names = set(["P","I","V","R"])
+    names = {"P","I","V","R"}
 
-    fill_count = sum(1 for name in names if name in st.session_state and st.session_state[name])
+    fill_count = sum(1 for name in names if st.session_state.get(name))
     if fill_count != 2:
         return
 

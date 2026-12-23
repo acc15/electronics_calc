@@ -1,5 +1,7 @@
-from smd_decoder import eia96
 from decimal import Decimal
+
+from smd_decoder import eia96
+
 
 def decode(code) -> Decimal | None:
     code = str(code).strip().upper()
