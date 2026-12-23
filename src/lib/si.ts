@@ -12,9 +12,12 @@ const PREFIXES: readonly (readonly [number, string])[] = [
 
 /**
  * Formats a value with an SI prefix and a unit — the pint replacement:
- *   si(0.00138, 's')       → "1.38 ms"
- *   si(36043, 'Hz')        → "36.04 kHz"
- *   si(0.5124 * 100, '%')  → "51.24 %"
+ *   si(0.00138, "s")  → "1.38 ms"
+ *   si(36043, "Hz")   → "36.04 kHz"
+ *   si(17400, "Ω")    → "17.40 kΩ"
+ *
+ * Only for quantities where SI prefixes make sense. For percentages use pct() —
+ * a ratio has a fixed scale and never takes a prefix.
  */
 export function si(value: number, unit = "", digits = 2): string {
   if (!Number.isFinite(value)) return "—";
@@ -29,4 +32,10 @@ export function si(value: number, unit = "", digits = 2): string {
     [scale, prefix] = PREFIXES[idx - 1];
   }
   return `${(value / scale).toFixed(digits)} ${prefix}${unit}`.trim();
+}
+
+/** Formats a fraction as a percentage: pct(0.5124) → "51.24 %". */
+export function pct(value: number, digits = 2): string {
+  if (!Number.isFinite(value)) return "—";
+  return `${(value * 100).toFixed(digits)} %`;
 }

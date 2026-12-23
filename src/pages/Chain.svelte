@@ -148,11 +148,9 @@
     {#if i < count - 1}
       <div class="wire"></div>
       <div class="tap">
-        <div class="left">
+        <div class="branch">
           <span class="stub"></span>
           <span class="arrow"></span>
-        </div>
-        <div class="right">
           <span class="tag">V{i + 1}</span>
           <span class={["wrap", { auto: isAuto(`v${i + 1}`) }]}>
             <input
@@ -200,7 +198,7 @@
 
 <style>
   .schematic {
-    width: 340px;
+    width: 360px;
     margin: 0 auto;
   }
   .wire {
@@ -261,25 +259,35 @@
     color: var(--danger);
     border-color: var(--danger);
   }
-  .tap,
   .ammeter {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
-  .tap .left {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+  .tap {
+    position: relative;
+    height: 40px;
   }
-  .tap .right {
+  .tap::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .tap .branch {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-left: 10px;
+    gap: 6px;
   }
   .stub {
-    width: 30px;
+    width: 18px;
     height: 2px;
     background: var(--border);
   }

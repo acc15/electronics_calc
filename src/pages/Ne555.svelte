@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { si } from "../lib/si";
+  import { pct, si } from "../lib/si";
   import Metric from "../components/Metric.svelte";
 
   // Astable mode: C charges through R1+R2 and discharges through R2.
@@ -131,7 +131,7 @@
   <Metric label="T high" value={si(tHigh, "s")} />
   <Metric label="T low" value={si(tLow, "s")} />
   <Metric label="Period" value={si(tPeriod, "s")} />
-  <Metric label="Duty" value={si(duty * 100, "%")} />
+  <Metric label="Duty" value={pct(duty)} />
   <Metric label="Frequency" value={si(freq, "Hz")} />
 </div>
 
