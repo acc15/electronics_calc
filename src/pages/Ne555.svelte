@@ -64,10 +64,7 @@
 </script>
 
 <h1>NE555 timing calculator</h1>
-<p class="hint">
-  Astable mode: C charges through R1+R2, discharges through R2. K sets the comparator threshold as a
-  fraction of Vcc — a classic NE555 uses 2/3.
-</p>
+<p class="hint">Astable mode: C charges through R1+R2, discharges through R2.</p>
 
 <div class="grid">
   <label class="field">
@@ -106,6 +103,9 @@
   <input type="range" min="0" max="0.99" step="0.001" bind:value={k} aria-label="Threshold K" />
   <span class="k-value">{(k * 100).toFixed(1)} %</span>
 </div>
+<p class="k-hint">
+  K is the voltage on the CONT pin as a percentage of VCC — a classic NE555 uses 66.7 %.
+</p>
 
 <figure class="wave">
   <svg viewBox={`0 0 ${W} 160`} preserveAspectRatio="none">
@@ -180,6 +180,12 @@
     min-width: 52px;
     font-size: 13px;
     text-align: right;
+  }
+  .k-hint {
+    max-width: 560px;
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
   }
   .metrics {
     display: grid;

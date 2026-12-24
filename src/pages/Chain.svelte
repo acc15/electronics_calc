@@ -105,9 +105,10 @@
 
 <div class="schematic">
   <div class="node">
-    <span class="tag">VCC</span>
+    <label class="tag" for="chain-vcc">VCC</label>
     <span class={["wrap", { auto: isAuto("vcc") }]}>
       <input
+        id="chain-vcc"
         type="number"
         step="any"
         placeholder="—"
@@ -124,9 +125,10 @@
     <div class="resistor-row">
       <div></div>
       <div class="resistor">
-        <span class="tag">R{i + 1}</span>
+        <label class="tag" for={`chain-r${i + 1}`}>R{i + 1}</label>
         <span class={["wrap", { auto: isAuto(`r${i + 1}`) }]}>
           <input
+            id={`chain-r${i + 1}`}
             type="number"
             step="any"
             placeholder="—"
@@ -149,11 +151,13 @@
       <div class="wire"></div>
       <div class="tap">
         <div class="branch">
-          <span class="stub"></span>
-          <span class="arrow"></span>
-          <span class="tag">V{i + 1}</span>
+          <svg class="lead" viewBox="0 0 21 10" aria-hidden="true">
+            <path d="M0 5 H19 M15 1 L19 5 L15 9" />
+          </svg>
+          <label class="tag" for={`chain-v${i + 1}`}>V{i + 1}</label>
           <span class={["wrap", { auto: isAuto(`v${i + 1}`) }]}>
             <input
+              id={`chain-v${i + 1}`}
               type="number"
               step="any"
               placeholder="—"
@@ -165,7 +169,6 @@
           </span>
         </div>
       </div>
-      <div class="wire"></div>
     {/if}
   {/each}
 
@@ -174,9 +177,10 @@
   <div class="wire"></div>
 
   <div class="ammeter">
-    <span class="circle">A</span>
+    <label class="circle" for="chain-i">A</label>
     <span class={["wrap", { auto: isAuto("i") }]}>
       <input
+        id="chain-i"
         type="number"
         step="any"
         placeholder="—"
@@ -206,6 +210,9 @@
     height: 14px;
     margin: 0 auto;
     background: var(--border);
+  }
+  .schematic label {
+    cursor: pointer;
   }
   .tag {
     font-size: 12px;
@@ -286,17 +293,17 @@
     align-items: center;
     gap: 6px;
   }
-  .stub {
-    width: 18px;
-    height: 2px;
-    background: var(--border);
+  .lead {
+    width: 21px;
+    height: 10px;
+    flex: none;
   }
-  .arrow {
-    width: 6px;
-    height: 6px;
-    border: solid var(--border);
-    border-width: 0 2px 2px 0;
-    transform: rotate(-45deg);
+  .lead path {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .ammeter .circle {
     width: 34px;
