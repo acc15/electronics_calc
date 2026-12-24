@@ -1,4 +1,12 @@
-import catalogJson from "./catalog.json";
+// catalog.json is generated (see tools/export-catalog.ts) and gitignored, so it
+// may be absent. Static `import` would fail the whole build/dev server; glob
+// resolves to an empty record when the file doesn't exist.
+const catalogModules = import.meta.glob<Resistor[]>("./catalog.json", {
+  eager: true,
+  import: "default",
+});
+
+export const catalog: Resistor[] = Object.values(catalogModules)[0] ?? [];
 
 export interface Resistor {
   row: number;
@@ -18,8 +26,6 @@ export interface Divider {
   r1: Resistor;
   r2: Resistor;
 }
-
-export const catalog = catalogJson as Resistor[];
 
 /**
  * Port of find_dividers from reference/resistors/resistors.py:
